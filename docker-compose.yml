@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  quake-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: quake-server
+    ports:
+      - "127.0.0.1:27960:27960"
+    volumes:
+      - ./certs:/srv/certs:ro
+    restart: unless-stopped
+
+  quake-web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: quake-web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/srv/certs:ro
+    restart: unless-stopped
